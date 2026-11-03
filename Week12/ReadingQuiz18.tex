@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{listings}
+
+\begin{document}
+\twocolumn
+
+\title{Chapter 14 Warm-Up: Reading Mixed Data from a File}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{The Data File}
+A chemistry lab stores information about prepared samples in a text file called \texttt{samples.txt}. Each line represents one container.  The first column is an ID, the second is the chemical name, the third is the concentration in mol/L, and the fourth is the mass in grams:
+
+\begin{lstlisting}
+101,Sodium chloride,0.50,125.4
+102,Hydrochloric acid,0.10,98.7
+103,Copper sulfate,0.25,142.1
+104,Glucose,1.20,110.3
+\end{lstlisting}
+
+\section{Read One Line}
+Start by opening the file and examining the first line:
+
+\begin{verbatim}
+with open("samples.txt", "r") as file:
+    line = file.readline()
+    print(line)
+\end{verbatim}
+\noindent
+What extra character is stored at the end of \texttt{line}?  Remove it with \texttt{line = line.strip()}.  Then separate the columns: \texttt{parts = line.split(",")}.  What is \texttt{parts[1]}?
+
+\section{Convert the Data Types}
+Convert the parts of the line explicitly:
+
+\begin{verbatim}
+container_id = int(parts[0])
+chemical = parts[1]
+concentration = float(parts[2])
+mass = float(parts[3])
+\end{verbatim}
+\noindent
+This ensures data from the file have the right type.
+
+\section{Read the Whole File}
+Now process every row and store each sample as a dictionary:
+
+\begin{verbatim}
+samples = []
+with open("samples.txt", "r") as file:
+    for line in file:
+        parts = line.strip().split(",")
+        sample = {
+            "id": int(parts[0]),
+            "chemical": parts[1],
+            "concentration": float(parts[2]),
+            "mass": float(parts[3])
+        }
+        samples.append(sample)
+\end{verbatim}
+\noindent
+After the loop, what does this print?
+\begin{verbatim}
+print(samples[2]["chemical"])
+\end{verbatim}
+
+\section{Find a Chemical by Name}
+Write a function that takes the list of sample dictionaries and a chemical name. The function should print only the samples whose chemical name matches the requested name.
+
+\begin{verbatim}
+def find_chemical(samples, name):
+    for sample in samples:
+        if___:
+            print(sample)
+\end{verbatim}
+\noindent
+For example,
+\begin{verbatim}
+find_chemical(samples, "Copper sulfate")
+\end{verbatim}
+should print only the record for copper sulfate.  Then try calling the function with a chemical name that is not in the file. What happens?
+
+\section{Challenge Problem}
+\textbf{Challenge:} Add a fifth column containing a one-letter state code such as \texttt{S}, \texttt{L}, or \texttt{G}. What Python type should it use?
+
+\end{document}

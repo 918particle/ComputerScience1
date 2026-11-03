@@ -1,0 +1,4 @@
+101,Sodium chloride,0.50,125.4
+102,Hydrochloric acid,0.10,98.7
+103,Copper sulfate,0.25,142.1
+104,Glucose,1.20,110.3

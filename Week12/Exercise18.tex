@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\setlength{\columnsep}{0.6cm}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=*}
+
+\begin{document}
+\twocolumn
+
+\title{Chapter 14 In-Class Exercise: Files and Paths}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{Opening and Closing a File}
+Suppose \texttt{samples.txt} has already been uploaded to your Colab runtime. First open it explicitly:
+
+\begin{verbatim}
+f = open("samples.txt", "r")
+print(f.closed)
+line = f.readline()
+print(line)
+f.close()
+print(f.closed)
+\end{verbatim}
+
+\begin{enumerate}
+\item What does the first \texttt{print(f.closed)} display? 
+\item What does the last one display? 
+\item Why is it important to close a file after using it?
+\end{enumerate}
+
+Now compare that with a \texttt{with} block:
+
+\begin{verbatim}
+with open("samples.txt", "r") as f:
+    print(f.closed)
+    line = f.readline()
+    print(line)
+
+print(f.closed)
+\end{verbatim}
+
+What important job does \texttt{with} do automatically?
+
+\section{Where Is My File?}
+Colab still has a filesystem and a current working directory. Try:
+
+\begin{verbatim}
+import os
+print(os.getcwd())
+print(os.listdir())
+\end{verbatim}
+
+In a typical Colab runtime, the working directory is
+\[
+\texttt{/content}
+\]
+and an uploaded file may appear as
+\[
+\texttt{/content/samples.txt}.
+\]
+
+The slash separates a \textbf{directory} from a file name.
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\node[anchor=west] at (0,0) {\texttt{/content}};
+\draw (0.25,-0.15) -- (0.25,-1.20);
+\draw (0.25,-0.45) -- (0.65,-0.45) node[right] {\texttt{samples.txt}};
+\draw (0.25,-0.80) -- (0.65,-0.80) node[right] {\texttt{notebook.ipynb}};
+\draw (0.25,-1.15) -- (0.65,-1.15) node[right] {\texttt{data/}};
+\end{tikzpicture}
+\end{center}
+
+\section{Relative vs. Absolute Paths}
+These can refer to the same file:
+
+\begin{verbatim}
+open("samples.txt", "r")
+open("/content/samples.txt", "r")
+\end{verbatim}
+
+\texttt{"samples.txt"} is a \textbf{relative path}: Python starts from the current working directory.
+
+\texttt{"/content/samples.txt"} is an \textbf{absolute path}: it gives the location starting from the filesystem root.
+
+\begin{enumerate}
+\item Which version will usually be shorter?
+\item If the current working directory changes, which version is more likely to keep referring to the same place? \underline{\hspace{1.4cm}}
+\end{enumerate}
+
+\section{A File Inside a Folder}
+Create a folder and a small file inside it:
+
+\begin{verbatim}
+os.mkdir("data")
+with open("data/test.txt", "w") as f:
+    f.write("hello\n")
+\end{verbatim}
+
+Now read it back:
+
+\begin{verbatim}
+with open("data/test.txt", "r") as f:
+    print(f.readline())
+\end{verbatim}
+
+In \texttt{"data/test.txt"}, what does \texttt{data} represent? What does \texttt{test.txt} represent?
+
+\section{Incorrect Paths}
+Predict what happens here:
+
+\begin{verbatim}
+with open("wrong_folder/samples.txt", "r") as f:
+    print(f.readline())
+\end{verbatim}
+
+Will Python silently create the missing file, return an empty string, or produce an error? Explain briefly.
+
+\vspace{0.3cm}
+\textbf{Looking ahead:} the error produced here is one reason Python provides \texttt{try} and \texttt{except} for handling exceptions.
+
+\end{document}
