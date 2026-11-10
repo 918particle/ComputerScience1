@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{listings}
+
+\begin{document}
+\twocolumn
+
+\title{Chapter 14 Warm-Up: File I/O and Exception Handling}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{Review: Reading a File}
+
+Suppose \texttt{samples.txt} has been uploaded to Colab.  Open and close the file in the following way:
+\begin{verbatim}
+with open("samples.txt", "r") as f:
+    line = f.readline()
+    print(line)
+\end{verbatim}
+A relative path such as \texttt{"samples.txt"} starts from the current
+working directory. An absolute Colab path might be \verb+"/content/samples.txt"+.
+
+\section{What If the File Is Missing?}
+
+Predict what happens:
+
+\begin{verbatim}
+with open("missing.txt", "r") as f:
+    print(f.readline())
+\end{verbatim}
+\noindent
+Python raises a \texttt{FileNotFoundError}. We can handle it:
+
+\begin{verbatim}
+try:
+    with open("missing.txt", "r") as f:
+        line = f.readline()
+except FileNotFoundError:
+    print("File not found.")
+\end{verbatim}
+
+\section{Using \texttt{else}}
+
+The \texttt{else} block runs only if the \texttt{try} block finishes without raising an exception.  Run the following code with and without the file present:
+
+\begin{verbatim}
+try:
+    with open("samples.txt", "r") as f:
+        line = f.readline()
+except FileNotFoundError:
+    print("File not found.")
+else:
+    print("First line:")
+    print(line)
+\end{verbatim}
+
+\section{Using \texttt{finally}}
+
+Add a statement using the keyword \texttt{finally}:
+
+\begin{verbatim}
+try:
+    with open("samples.txt", "r") as f:
+        line = f.readline()
+except FileNotFoundError:
+    print("File not found.")
+else:
+    print("First line:")
+    print(line)
+finally:
+    print("Done.")
+\end{verbatim}
+
+\section{Check Your Understanding}
+
+\begin{enumerate}
+\item Which block handles an error?
+\item Which block runs only when no exception occurs?
+\item Which block runs no matter what?
+\item Why is exception handling useful when a user supplies a file name
+or path?
+\end{enumerate}
+\noindent
+\textbf{Key idea:} \texttt{try} contains code that might fail,
+\texttt{except} handles the failure, \texttt{else} runs on success,
+and \texttt{finally} runs at the end either way.
+
+\section{Challenge: Multiple Error Types}
+
+\noindent
+Add code to your blocks that reads a line from \\ \texttt{samples.txt}, and attempts to perform some arithmetic operations with the data from the line.  Generate a \texttt{TypeError} by neglecting to convert data to integers or floats, and handle the exception.
+\end{document}
