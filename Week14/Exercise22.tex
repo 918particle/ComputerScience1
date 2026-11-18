@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{In-class Exercise: Data Science and Linear Regression}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\noindent
+
+\section{Goal}
+
+In this exercise, you will use Pandas to analyze a small experimental dataset and determine whether a sensor responds linearly to an applied voltage.  The file \texttt{sensor\_data.csv} contains:
+
+\begin{center}
+\begin{tabular}{c|c}
+\textbf{voltage\_V} & \textbf{signal\_mV} \\
+\hline
+0.5 & 5.8 \\
+1.0 & 10.6 \\
+1.5 & 15.2 \\
+2.0 & 20.9 \\
+2.5 & 25.1 \\
+3.0 & 30.8 \\
+3.5 & 35.0 \\
+4.0 & 40.7 \\
+\end{tabular}
+\end{center}
+\noindent
+Each row is one observation. The columns are the applied voltage and measured sensor signal.
+
+\section{Load and Inspect the Data}
+
+\begin{verbatim}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+data = pd.read_csv("sensor_data.csv")
+print(data)
+print(data.describe())
+\end{verbatim}
+\noindent
+Before plotting the data, do you expect the relationship between voltage and signal to be approximately linear?
+
+\section{Visualize the Data}
+
+\begin{verbatim}
+plt.plot(data["voltage_V"],
+         data["signal_mV"], "o")
+plt.xlabel("Voltage (V)")
+plt.ylabel("Signal (mV)")
+plt.show()
+\end{verbatim}
+\noindent
+Does the graph alone prove that the relationship is linear? Why or why not?
+
+\section{Fit a Linear Model}
+
+We will model the data with $y = mx+b$, where $m$ is the slope and $b$ is the intercept.
+
+\begin{verbatim}
+(m, b) = np.polyfit(
+    data["voltage_V"],
+    data["signal_mV"], 1
+)
+print("slope =", m)
+print("intercept =", b)
+\end{verbatim}
+\noindent
+In this experiment, what does the slope mean physically? Calculate the predicted signal from the model, and plot both:
+
+\begin{verbatim}
+data["prediction"] = (
+    m*data["voltage_V"] + b)
+plt.plot(data["voltage_V"],
+         data["signal_mV"], "o",
+         label="data")
+plt.plot(data["voltage_V"],
+         data["prediction"],
+         label="linear model")
+plt.xlabel("Voltage (V)")
+plt.ylabel("Signal (mV)")
+plt.legend()
+plt.show()
+\end{verbatim}
+
+\section{Residuals}
+
+A \textbf{residual} is the difference between an observed value and the model prediction:
+
+\begin{equation}
+r_i = y_i-y_{\text{model},i}
+\end{equation}
+
+\begin{verbatim}
+data["residual"] = (
+    data["signal_mV"] - data["prediction"])
+print(data)
+\end{verbatim}
+Are the residuals generally small compared with the signal values? Are the residuals scattered around zero, or do they show an obvious pattern?
+\end{document}
