@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{In-Class Exercise: Recognizing and Handling Exceptions}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{One \texttt{try}, several \texttt{except} blocks}
+The program below is intended to read a line from a file containing a mass $m$ and a volume $V$ to compute the density $d = m/V$.
+
+\begin{verbatim}
+line = input("Enter mass,volume: ")
+try:
+    parts = line.split(",")
+    mass = float(parts[0])
+    volume = float(parts[1])
+    ratio = mass / volume
+except ____:
+    print("Numbers are not formatted correctly.")
+except ____:
+    print("Density cannot be zero.")
+else:
+    print("ratio =", ratio)
+finally:
+    print("Finished processing the line.")
+\end{verbatim}
+
+\noindent
+Fill in the two exception types.
+
+\section{File parsing with different \\ recovery actions}
+A file called \texttt{samples.txt} contains lines like:
+
+\begin{verbatim}
+101,NaCl,0.50,12.4
+102,HCl,abc,8.7
+103,KOH,0.00,10.1
+104,NaCl,1.25,9.3
+\end{verbatim}
+\noindent
+Each line stores:
+\begin{center}
+\texttt{ID, chemical, concentration, mass}
+\end{center}
+\noindent1
+Write code that opens \texttt{samples.txt} using \texttt{with open(...)} and processes every line. Your program should:
+
+\begin{enumerate}[label=(\alph*)]
+\item catch \texttt{FileNotFoundError} and print a message telling the user to check the file name or upload location;
+\item catch \texttt{ValueError} for a row whose numerical data cannot be converted, print \texttt{"Skipping bad row"}, and continue;
+\item compute \texttt{mass / concentration};
+\item catch \texttt{ZeroDivisionError}, print \texttt{"Skipping zero concentration"}, and continue;
+\item print the chemical name and ratio for valid rows;
+\item use an \texttt{else} or \texttt{finally} block somewhere in a meaningful way.
+\end{enumerate}
+
+\vspace{2.0in}
+
+\section{Discussion}
+Why is it usually better to catch a specific exception such as \texttt{ValueError} or \texttt{FileNotFoundError} instead of writing only
+\begin{verbatim}
+except:
+    print("Something went wrong")
+\end{verbatim}
+
+\vspace{0.65in}
+
+\end{document}

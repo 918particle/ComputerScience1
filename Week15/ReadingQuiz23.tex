@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Cumulative Warm Up: Classes, Pandas, and NumPy}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\noindent
+\section{Goal}
+In this warm-up, you will combine several ideas from the course: (1) reading a CSV file with \texttt{pandas}, (2) storing data inside a Python class, (3) fitting a straight line with \texttt{numpy}, (4) using a method to interpret the fitted slope.  Suppose the file \texttt{temperature\_data.csv} contains time and temperature data in a two-column format. Each row is one observation.
+
+\section{Linear model}
+
+We will model the temperature as $T(t)=mt+b$, where $m$ is the slope and $b$ is the intercept.
+
+\section{Build a class}
+
+Complete the missing parts of the class below.
+
+\begin{verbatim}
+import pandas as pd
+import numpy as np
+class TemperatureData:
+    def __init__(self, filename):
+        self.data = pd.read_csv(filename)
+        self.slope = None
+        self.intercept = None
+    def fit(self):
+        time = self.data["time_s"]
+        temperature = self.data["temperature_C"]
+        # Fill in this line:
+        self.slope, self.intercept 
+            = np.polyfit(..., ..., 1)
+    def report_trend(self):
+        # Complete this method.
+        # Positive slope -> increasing
+        # Negative slope -> decreasing
+\end{verbatim}
+
+\vspace{3cm}
+
+\section{Use the class}
+
+After completing the class, run:
+\begin{verbatim}
+experiment = TemperatureData("temp_data.csv")
+experiment.fit()
+print("Slope =", experiment.slope)
+print("Intercept =", experiment.intercept)
+print(experiment.report_trend())
+\end{verbatim}
+
+\section{Questions}
+
+\begin{enumerate}
+    \item What NumPy function can fit a line to the data?
+    \item Is the fitted slope positive or negative?
+    \item Based on the slope, is the temperature increasing or decreasing?
+    \item What information is stored in the object \texttt{experiment} after \texttt{fit()} runs?
+    \item Why is it useful to put the data and the fitting behavior together inside a class?
+\end{enumerate}
+
+\vspace{3cm}
+
+\section{Takeaway}
+
+This example combines several major ideas from the course:
+
+\[
+\boxed{
+\text{file}
+\rightarrow
+\text{DataFrame}
+\rightarrow
+\text{class}
+\rightarrow
+\text{model}
+\rightarrow
+\text{interpretation}
+}
+\]
+
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Warm-Up: Introduction to Pandas}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\noindent
+
+\section{A Small Dataset}
+
+In data science, a table is commonly organized so that each \textbf{row} is one observation and each \textbf{column} is one variable.  Suppose the file \texttt{temperature\_data.csv} contains:
+
+\begin{center}
+\begin{tabular}{c|c}
+\textbf{time\_s} & \textbf{temperature\_C} \\
+\hline
+0  & 20.1 \\
+10 & 20.8 \\
+20 & 21.7 \\
+30 & 22.5 \\
+40 & 23.2 \\
+50 & 23.8 \\
+60 & 24.3 \\
+\end{tabular}
+\end{center}
+\noindent
+Here, each row represents one measurement. The \\ columns contain the time and measured temperature.
+
+\section{Load the Data}
+
+Pandas is commonly imported as \texttt{pd}:
+
+\begin{verbatim}
+import pandas as pd
+data = pd.read_csv("temperature_data.csv")
+\end{verbatim}
+\noindent
+The variable \texttt{data} is now a Pandas \textbf{DataFrame}: \\ a labeled table of data.
+
+\begin{enumerate}
+\item Before running the code, predict what
+\begin{verbatim}
+print(data)
+\end{verbatim}
+will display.
+
+\item What does the following command show?
+\begin{verbatim}
+print(data.head())
+\end{verbatim}
+\end{enumerate}
+
+\section{Work with a Column}
+
+A single column can be selected using its name:
+
+\begin{verbatim}
+temps = data["temperature_C"]
+print(temps)
+\end{verbatim}
+
+\begin{enumerate}
+\item What values are stored in \texttt{temps}?
+\item Predict the result of:
+\begin{verbatim}
+print(temps.mean())
+print(temps.max())
+\end{verbatim}
+
+\item Run the code. How close was your prediction?
+\end{enumerate}
+
+\section{Plot the Dataset}
+
+Pandas columns can be passed directly to Matplotlib:
+
+\begin{verbatim}
+import matplotlib.pyplot as plt
+plt.plot(data["time_s"],
+         data["temperature_C"],
+         "o-")
+plt.xlabel("Time (s)")
+plt.ylabel("Temperature (C)")
+plt.show()
+\end{verbatim}
+
+\begin{enumerate}
+\item Sketch the general shape you expect before running the code.
+\item Run the program. Does temperature increase, decrease, or remain approximately constant?
+\item In one sentence, describe the basic data-science workflow you used in this exercise.
+\end{enumerate}
+
+\vfill
+\textbf{Key idea:}
+\[
+\boxed{\text{file} \rightarrow \text{DataFrame}
+\rightarrow \text{column} \rightarrow
+\text{calculation/plot}}
+\]
+
+\end{document}

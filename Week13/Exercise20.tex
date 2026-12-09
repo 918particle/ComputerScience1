@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{The Normal Distribution and the Random Walk}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{From Random Numbers to \\ Motion}
+
+A particle begins at the origin,
+\[
+x_0=0,\qquad y_0=0.
+\]
+\noindent
+At each step, its position changes according to
+\[
+x_{n+1}=x_n+\Delta x,\qquad
+y_{n+1}=y_n+\Delta y,
+\]
+where the two displacement components are independent Gaussian random numbers:
+\[
+\Delta x,\Delta y \sim \mathcal{N}(0,\sigma^2).
+\]
+\noindent
+For today, use $\sigma=1$.
+
+\begin{enumerate}
+    \item Because the mean step in both directions is zero, where do you expect the particle's \emph{average} position to be after many independent walks?
+    \item Does a mean displacement of zero imply that an individual particle remains near the origin? Explain.
+    \item Before running any code, sketch what you think one 100-step random walk might look like.
+\end{enumerate}
+
+\section{Build a Two-Dimensional Random Walk}
+
+Study the program below.
+
+\begin{verbatim}
+import random
+import matplotlib.pyplot as plt
+sigma = 1.0
+N = 100
+x = 0.0
+y = 0.0
+x_values = [x]
+y_values = [y]
+for i in range(N):
+    dx = random.gauss(0, sigma)
+    dy = random.gauss(0, sigma)
+    x += dx
+    y += dy
+    x_values.append(x)
+    y_values.append(y)
+plt.plot(x_values, y_values,"-o",markersize=2)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.axis("equal")
+plt.title("2D Random Walk")
+plt.show()
+\end{verbatim}
+
+\begin{enumerate}[resume]
+    \item What do the lists \texttt{x\_values} and \texttt{y\_values} store?
+    \item Why do we append the new values of \texttt{x} and \texttt{y} inside the loop?
+    \item Why is \texttt{plt.axis("equal")} useful when plotting the trajectory?
+\end{enumerate}
+
+\section{Run, Observe, Compare}
+
+Run the program several times.
+
+\begin{enumerate}[resume]
+    \item Does the particle end at the same position each time? Should it?
+    \item Compare the actual trajectory with your sketch from Question 3. What features were similar or different?
+    \item Increase the number of steps from $N=100$ to $N=1000$. Describe how the spatial extent of the walk changes.
+\end{enumerate}
+
+\section{Takeaway}
+
+A particle undergoing a random walk has no preferred direction, so its average displacement can remain near zero even while it spreads farther from its starting point.  This code describes \textit{diffusion.}
+\end{document}

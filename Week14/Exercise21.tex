@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{In-class Exercise: Monte Carlo Radioactive Decay}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{Goal}
+
+Today we will use pseudorandom numbers to simulate a physical process and then treat the output of the simulation as a \textbf{dataset}. We will make predictions from a physical model, generate a simulation, visualize the data, compare with predictions, and interpret the differences.  That is a basic data-science workflow: simulate, record data, visualize, compare, and interpret.
+
+\section{Prediction}
+
+Suppose we begin with \(N_0\) radioactive nuclei. If each nucleus has a constant probability of decaying, the expected number remaining is
+
+\[
+N(t)=N_0 e^{-\lambda t}.
+\]
+\noindent
+For this activity, use
+
+\[
+N_0=1000,\qquad \lambda=0.10.
+\]
+
+\begin{enumerate}
+    \item Predict the shape of a graph of \(N(t)\) versus \(t\).
+	\item Should the simulated data lie exactly on the theoretical curve? Why or why not?
+\end{enumerate}
+
+\section{Simulating the Decay}
+
+At each time step, every nucleus that has not yet decayed gets one chance to decay.  For a time step of \(\Delta t=1\), use the decay probability
+
+\[
+p \approx \lambda \Delta t
+\]
+\noindent
+A nucleus decays during the step if
+
+\begin{verbatim}
+random.random() < p
+\end{verbatim}
+\noindent
+because \verb|random.random()| produces a pseudorandom number uniformly distributed between 0 and 1. Complete and run the following program.
+
+\begin{verbatim}
+import random
+import math
+import matplotlib.pyplot as plt
+N0 = 1000
+lam = 0.10
+dt = 1.0
+p = 1 - math.exp(-lam * dt)
+N = N0
+times = [0]
+counts = [N0]
+for t in range(1, 41):
+    decayed = 0
+    for i in range(N):
+        if random.random() < p:
+            decayed += 1
+    N = N - decayed
+    times.append(t)
+    counts.append(N)
+\end{verbatim}
+
+\section{Compare Data with the Model}
+
+Create the theoretical prediction:
+
+\begin{verbatim}
+theory = []
+for t in times:
+    N_theory = N0 * math.exp(-lam * t)
+    theory.append(N_theory)
+\end{verbatim}
+
+Plot the simulation and theory together:
+
+\begin{verbatim}
+plt.plot(times, counts, 'o', label='simulation')
+plt.plot(times,theory,label='theory')
+plt.xlabel('Time')
+plt.ylabel('Nuclei remaining')
+plt.legend()
+plt.show()
+\end{verbatim}
+
+\section{Analyze the Result}
+
+\begin{enumerate}[label=\alph*), leftmargin=*]
+    \item Does the simulated dataset follow the overall exponential trend?
+	\item Increase \(N_0\) from 1000 to 10000. Does the simulation appear smoother relative to the prediction?
+\end{enumerate}
+
+\end{document}

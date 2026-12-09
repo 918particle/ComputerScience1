@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Random Numbers and the Normal Distribution}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\section{Pseudorandom Numbers}
+
+Computers do not usually generate truly random numbers. Instead, they use an algorithm that produces a sequence of \textbf{pseudorandom} numbers. Consider:
+
+\begin{verbatim}
+import random
+for i in range(5):
+    print(random.random())
+\end{verbatim}
+
+\begin{enumerate}
+    \item Before running the code, predict the range of values produced by \texttt{random.random()}.
+    \item Will two runs of this program necessarily produce the same five values? Explain.
+    \item What is the purpose of setting a random seed, for example \texttt{random.seed(42)}?
+\end{enumerate}
+
+\section{Sampling a Normal Distribution}
+
+Python can generate values from a normal (Gaussian) distribution using
+
+\begin{center}
+\texttt{random.gauss(mu, sigma)}
+\end{center}
+\noindent
+where $\mu$ is the mean and $\sigma$ is the standard deviation. Study the following code before running it:
+
+\begin{verbatim}
+import random
+import matplotlib.pyplot as plt
+mu = 0.0
+sigma = 1.0
+N = 1000
+samples = []
+for i in range(N):
+    x = random.gauss(mu, sigma)
+    samples.append(x)
+plt.hist(samples, bins=30)
+plt.xlabel("x")
+plt.ylabel("Count")
+plt.title("Gaussian Random Numbers")
+plt.show()
+\end{verbatim}
+
+\begin{enumerate}[resume]
+    \item Predict the approximate shape of the histogram.
+    \item Around what value should the histogram be centered?
+    \item Approximately what fraction of the samples do you expect to lie between $-1$ and $+1$?
+\end{enumerate}
+
+\section{Run, Observe, Compare}
+
+Run the program in Colab.
+
+\begin{enumerate}[resume]
+    \item Does the histogram look like your prediction? Describe one way in which the actual result differs from an ideal smooth Gaussian curve.
+    \item Change \texttt{N} from 1000 to 100. Then change it to 10000. What happens to the shape of the histogram as the sample size increases?
+    \item Change \texttt{mu} to 5 and \texttt{sigma} to 2. Predict what will change before running the code. Then test your prediction.
+\end{enumerate}
+
+\section{Takeaway}
+
+In computational physics, random numbers let us model processes that contain uncertainty or randomness. The basic workflow is:
+
+\begin{center}
+\textbf{Predict $\rightarrow$ Simulate $\rightarrow$ Plot $\rightarrow$ Compare}
+\end{center}
+
+\end{document}

@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+
+\setlength{\columnsep}{0.7cm}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=*}
+
+\begin{document}
+\twocolumn
+
+\begin{center}
+{\large \textbf{Problem Set 8: Chapters 13--14}}\\[-0.05cm]
+COSC 120: Introduction to Python Programming\\[-0.05cm]
+Prof. Jordan C. Hanson
+\end{center}
+
+\section*{1. Inheritance Basics}
+
+For each pair, write \textbf{is-a} or \textbf{has-a}.
+
+\begin{enumerate}[label=(\alph*)]
+\item A \texttt{Goalkeeper} is related to a \texttt{Player}: \underline{\hspace{1.4cm}}
+\item A \texttt{Kitchen} is related to a \texttt{Freezer}: \underline{\hspace{1.4cm}}
+\end{enumerate}
+
+Now consider:
+
+\begin{verbatim}
+class Employee:
+    def print_company(self):
+        print("Whittier College")
+
+class Developer(Employee):
+    def update_codebase(self):
+        print("Code updated")
+\end{verbatim}
+
+\begin{enumerate}[label=(\alph*),resume]
+\item Which class is the superclass?
+\item Which methods can a \texttt{Developer} object call?
+\end{enumerate}
+
+\section*{2. Overriding a Method}
+
+Suppose:
+
+\begin{verbatim}
+class Shape:
+    def describe(self):
+        return "shape"
+
+class Rectangle(Shape):
+    pass
+\end{verbatim}
+
+\begin{enumerate}[label=(\alph*)]
+\item What does this print?
+\begin{verbatim}
+r = Rectangle()
+print(r.describe())
+\end{verbatim}
+\item Override \texttt{describe()} in \texttt{Rectangle} so it returns \\ \texttt{"rectangle"} instead.
+\end{enumerate}
+
+\section*{3. Reading and Writing Files}
+
+A file named \texttt{notes.txt} exists in the current folder.
+
+\begin{enumerate}[label=(\alph*)]
+\item Complete the code to read and print the first line:
+\begin{verbatim}
+with open("notes.txt", "___") as f:
+    line = __________________
+    print(line)
+\end{verbatim}
+\item Which mode adds text to the \emph{end} of the file without erasing its current contents?
+\[
+\texttt{"r"} \qquad \texttt{"w"} \qquad \texttt{"a"}
+\]
+\item Write one line that adds \texttt{"Done!\textbackslash n"} to the file.
+\end{enumerate}
+
+\section*{4. Exceptions}
+
+The program asks the user for a filename and tries to count its lines.
+
+\begin{verbatim}
+name = input("Enter a filename: ")
+
+try:
+    f = open(name)
+    lines = f.readlines()
+    print(len(lines))
+    f.close()
+
+except ____________________:
+    print("File not found:", name)
+\end{verbatim}
+
+\begin{enumerate}[label=(\alph*)]
+\item Fill in the exception type.
+\item What happens if the user enters the name of a file that does not exist?
+\end{enumerate}
+
+Now consider:
+
+\begin{verbatim}
+text = input("Enter an integer: ")
+
+try:
+    n = int(text)
+except ____________________:
+    print("Not an integer")
+else:
+    print("n =", n)
+finally:
+    print("Finished")
+\end{verbatim}
+
+\begin{enumerate}[label=(\alph*),resume]
+\item Fill in the exception type.
+\item For input \texttt{12}, which blocks run?
+\item For input \texttt{abc}, which blocks run?
+\end{enumerate}
+
+\section*{5. Raising an Exception}
+
+A class should reject a negative quantity:
+
+\begin{verbatim}
+class Order:
+    def __init__(self, quantity):
+        if quantity < 0:
+            __________________________
+        self.quantity = quantity
+\end{verbatim}
+
+Complete the missing line so the constructor raises a \texttt{ValueError} with the message \\ \texttt{"quantity must be nonnegative"}.
+
+\end{document}

@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Warm-Up: Estimating $\pi$ with Pseudorandom Numbers}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\noindent
+Consider the first quadrant of the unit circle,
+\[
+x^2+y^2\le 1, \qquad 0\le x\le 1, \quad 0\le y\le 1.
+\]
+The surrounding square has area $1$, while the quarter-circle has area
+\[
+A=\frac{\pi}{4}.
+\]
+If we choose many random points uniformly in the square represented by $0\le x\le 1, \quad 0\le y\le 1$, then the fraction that fall inside the quarter-circle should approach $\pi/4$.  The area of the square is $1$, but the area of the circle is $\pi/4$, so the ratio of areas is $\pi/4$.
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Predict first.} Suppose we generate $N=1000$ random points in the square. About what fraction do you expect to fall inside the circle? About how many points is that?
+
+\vspace{0.35in}
+
+\item Study the code below before running it.
+\begin{verbatim}
+import random
+N = 1000
+inside = 0
+for i in range(N):
+    x = random.random()
+    y = random.random()
+    if x*x + y*y <= 1.0:
+        inside += 1
+pi_est = 4.0 * inside / N
+print(pi_est)
+\end{verbatim}
+
+\item What range of values can \texttt{random.random()} return?
+
+\vspace{0.28in}
+
+\item Explain why the condition
+\[
+\texttt{x*x + y*y <= 1.0}
+\]
+selects points inside the quarter-circle.
+
+\vspace{0.40in}
+
+\item Why is the fraction \(\texttt{inside/N}\) multiplied by $4$?
+
+\vspace{0.28in}
+
+\item Run the program. Record your result.
+\[
+\pi_{\text{estimate}}=\underline{\hspace{1.3in}}
+\]
+How close is it to $\pi\approx 3.14159$?
+
+\vspace{0.28in}
+
+\item Increase the number of random points and repeat.
+
+\begin{center}
+\begin{tabular}{c|c|c}
+$N$ & $\pi_{\text{estimate}}$ & $|\pi_{\text{estimate}}-\pi|$\\ \hline
+$10^2$ & & \\
+$10^3$ & & \\
+$10^4$ & & \\
+\end{tabular}
+\end{center}
+
+\item \textbf{Interpret.} As $N$ increases, does the estimate generally become more stable? Why does a larger sample help?
+
+\vspace{0.45in}
+
+\item In one sentence, describe the physical/computational idea behind this method: how can random sampling be used to estimate a geometric quantity?
+
+\vspace{0.35in}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\begin{document}
+\twocolumn
+
+\title{Cumulative Warm Up: Sampling a 2D Function to Locate the Global Minimum}
+\author{Prof. Jordan C. Hanson}
+\date{\today}
+\maketitle
+
+\noindent
+\section{A Function of Two Variables}
+
+Consider
+\[
+f(x,y)=(x-1)^2+(y+2)^2
+\]
+
+\begin{verbatim}
+def f(x, y):
+    return (x - 1)**2 + (y + 2)**2
+\end{verbatim}
+\noindent
+We will estimate the global minimum by \textbf{sampling} the \(xy\)-plane rather than using calculus.
+
+\begin{enumerate}
+\item Evaluate \(f(0,-2)\) and \(f(1,-2)\).
+\item Which point gives the smaller value?
+\end{enumerate}
+
+\section{Store Samples in a Nested List}
+
+\begin{verbatim}
+values = []
+for x in x_values:
+    row = []
+    for y in y_values:
+        row.append(f(x, y))
+    values.append(row)
+\end{verbatim}
+
+The entry \texttt{values[i][j]} stores $f(x_{\texttt{i}},y_{\texttt{j}})$.
+
+\begin{enumerate}
+\item What does \texttt{values[0][0]} represent?
+\item Which point corresponds to \texttt{values[3][2]}?
+\item Predict \texttt{values[3][2]}.
+\end{enumerate}
+
+\section{Make the Samples Sortable}
+
+Create records of the form $[f(x,y),x,y]$:
+
+\begin{verbatim}
+samples = []
+for i in range(len(x_values)):
+    for j in range(len(y_values)):
+        samples.append([
+            values[i][j],
+            x_values[i],
+            y_values[j]
+        ])
+\end{verbatim}
+\noindent
+Define a helper function that returns the first item in each row:
+
+\begin{verbatim}
+def get_function_value(s):
+    return s[0]
+\end{verbatim}
+\noindent
+Now sort according to the value of \(f\):
+
+\begin{verbatim}
+samples.sort(key=get_function_value)
+\end{verbatim}
+
+\begin{enumerate}
+\item What does \texttt{get\_function\_value(s)} return?
+\item Why does this cause \texttt{samples.sort()} to order the rows from lowest to highest \(f\)-value?
+\item After sorting, what is stored in \texttt{samples[0]}?
+\item What is the approximate minimum value of $f$?
+\end{enumerate}
+
+\section{Save the Best Result}
+
+Store the lowest sampled point in a dictionary:
+
+\begin{verbatim}
+best = {
+    "f": samples[0][0],
+    "x": samples[0][1],
+    "y": samples[0][2]
+}
+\end{verbatim}
+
+\begin{enumerate}
+\item Write one statement that prints the best \(x\)-coordinate.
+\item Write one statement that prints the minimum sampled value.
+\end{enumerate}
+\noindent
+\textbf{Challenge:} How would using more closely spaced \(x\) and
+\(y\) values improve the estimate of the global minimum?
+
+\end{document}
